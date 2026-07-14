@@ -1,0 +1,5 @@
+/contact /contactus/ 301
+/wp-login.php* / 302
+/wp-admin/* / 404
+/wp-json/* / 404
+/xmlrpc.php* / 404
