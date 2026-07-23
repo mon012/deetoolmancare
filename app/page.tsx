@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import { MotionImage, PageShell, RetailMarquee, ScrubbedCopy, TestimonialCarousel } from "@/components/site";
+
+export const metadata: Metadata = {
+  title: "Home",
+  description: "Discover DeeToolMan patented home-improvement tools, including the Adjustable Bulb Changer and One-Sided Door Draft Stopper.",
+  alternates: { canonical: "/" },
+};
+
+const testimonials = [
+  {
+    quote: "It far exceeded my expectations. I could finally remove and replace bulbs in six narrow outdoor fixtures without taking them apart.",
+    author: "Joyce",
+    meta: "Verified purchase on Amazon",
+  },
+  {
+    quote: "It covers large and uneven gaps, moves cleanly with the door, and the wood shade matched my floor perfectly.",
+    author: "EG",
+    meta: "Verified purchase on Amazon",
+  },
+];
+
+export default function Home() {
+  return (
+    <PageShell>
+      <section className="hero home-hero">
+        <div className="hero-glow" />
+        <div className="hero-copy">
+          <p className="eyebrow">Designed in Thailand. Patented worldwide.</p>
+          <h1 className="wide-heading">Everyday tools,<br />engineered <em>better.</em></h1>
+          <p className="hero-lede">DeeToolMan creates practical home-improvement products that make awkward jobs safer, faster, and easier.</p>
+          <div className="button-row">
+            <a className="button button-dark" href="#products">Explore products</a>
+            <a className="text-link" href="/contactus/">Activate warranty <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div className="hero-product hero-product-main">
+          <img src="/media/2019/06/0017.3-1024x684.jpg" alt="DeeToolMan one-sided door draft stopper" />
+        </div>
+        <div className="hero-product hero-product-secondary">
+          <img src="/media/2019/05/12-cut.jpg" alt="DeeToolMan adjustable bulb changer" />
+        </div>
+        <p className="hero-side-note">Two focused tools. Dozens of frustrating jobs solved.</p>
+      </section>
+
+      <RetailMarquee />
+
+      <section className="chapter brand-statement">
+        <p className="eyebrow">Made for real homes</p>
+        <ScrubbedCopy>deeToolMan™ is a home improvement brand from Thailand, recognized for functional and effective design with patents obtained in more than 39 countries.</ScrubbedCopy>
+      </section>
+
+      <section id="products" className="chapter product-bento">
+        <div className="bento-intro">
+          <p className="eyebrow">Purpose-built essentials</p>
+          <h2>Less struggle.<br />More done.</h2>
+          <p>Each DeeToolMan product starts with a small daily frustration and ends with a precise, durable solution.</p>
+          <a className="text-link" href="/contactus/">Questions before buying? <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <a className="product-card bulb-card" href="/adjustable-bulb-changer/">
+          <div className="card-image"><img src="/media/2019/05/03-570x570.jpg" alt="Adjustable Bulb Changer" /></div>
+          <div className="card-copy"><span>Reach. Grip. Replace.</span><h3>Adjustable Bulb Changer</h3><b aria-hidden="true">↗</b></div>
+        </a>
+
+        <a className="product-card door-card" href="/door-draft-stopper/">
+          <div className="card-image"><img src="/media/2019/06/dfsf.jpg" alt="One-Sided Door Draft Stopper" /></div>
+          <div className="card-copy"><span>Seal gaps in seconds.</span><h3>Door Draft Stopper</h3><b aria-hidden="true">↗</b></div>
+        </a>
+      </section>
+
+      <section className="chapter proof-section">
+        <div className="section-heading-row"><p className="eyebrow">What customers noticed</p><h2>Simple tools.<br />Immediate relief.</h2></div>
+        <div className="proof-media"><MotionImage src="/media/2019/05/stencil.default-3.jpg" alt="A bright, comfortable modern home" /></div>
+        <TestimonialCarousel items={testimonials} />
+      </section>
+    </PageShell>
+  );
+}
