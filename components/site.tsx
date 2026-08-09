@@ -23,7 +23,7 @@ export function Header() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="nav-shell">
         <Link href="/" className="brand" aria-label="DeeToolMan home">
-          <img src="/media/2019/06/k99.png" alt="DeeToolMan" />
+          <img src="/media/2019/06/k99.png" alt="DeeToolMan" width="298" height="75" />
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -68,7 +68,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-grid">
-        <Link href="/" className="footer-brand"><img src="/media/2019/06/k99.png" alt="DeeToolMan" /></Link>
+        <Link href="/" className="footer-brand"><img src="/media/2019/06/k99.png" alt="DeeToolMan" width="298" height="75" loading="lazy" /></Link>
         <div>
           <p className="footer-heading">Products</p>
           <a href="/adjustable-bulb-changer/">Bulb Changer</a>
@@ -90,7 +90,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
   return <><Header /><main id="main-content" className="page-shell overflow-x-hidden w-full max-w-full">{children}</main><Footer /></>;
 }
 
-export function MotionImage({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+export function MotionImage({ src, alt, width, height, className = "" }: { src: string; alt: string; width: number; height: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -102,7 +102,7 @@ export function MotionImage({ src, alt, className = "" }: { src: string; alt: st
       scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true },
     });
   }, { scope: ref });
-  return <div ref={ref} className={`motion-image ${className}`}><img src={src} alt={alt} /></div>;
+  return <div ref={ref} className={`motion-image ${className}`}><img src={src} alt={alt} width={width} height={height} loading="lazy" /></div>;
 }
 
 export function ScrubbedCopy({ children }: { children: string }) {
@@ -120,7 +120,7 @@ export function ScrubbedCopy({ children }: { children: string }) {
   return <p ref={ref} className="scrubbed-copy">{words.map((word, i) => <span key={`${word}-${i}`}>{word} </span>)}</p>;
 }
 
-export type FeatureItem = { title: string; body: string; image: string; alt: string };
+export type FeatureItem = { title: string; body: string; image: string; alt: string; width: number; height: number };
 
 export function PinnedFeatureGallery({ eyebrow, title, items }: { eyebrow: string; title: string; items: FeatureItem[] }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -179,7 +179,7 @@ export function PinnedFeatureGallery({ eyebrow, title, items }: { eyebrow: strin
       <div className="feature-stack">
         {items.map((item) => (
           <article className="feature-panel" role="tabpanel" key={item.title}>
-            <div className="feature-media"><img src={item.image} alt={item.alt} /></div>
+            <div className="feature-media"><img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" /></div>
             <div><h3>{item.title}</h3><p>{item.body}</p></div>
           </article>
         ))}

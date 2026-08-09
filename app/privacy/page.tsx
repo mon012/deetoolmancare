@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: "How DeeToolMan collects, uses, and protects personal information.", alternates: { canonical: "/privacy/" } };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How DeeToolMan collects, uses, and protects personal information.",
+  alternates: { canonical: "/privacy/" },
+  openGraph: { title: "Privacy Policy | DeeToolMan", description: "How DeeToolMan collects, uses, and protects personal information.", url: "/privacy/" },
+};
 
 const intro = [
   "DeeToolMan (“us”, “we”, or “our”) operates the DeeToolMan Care website (the “Service”).",

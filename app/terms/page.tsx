@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = { title: "Terms and Conditions", description: "Terms governing use of the DeeToolMan Care website.", alternates: { canonical: "/terms/" } };
+export const metadata: Metadata = {
+  title: "Terms and Conditions",
+  description: "Terms governing use of the DeeToolMan Care website.",
+  alternates: { canonical: "/terms/" },
+  openGraph: { title: "Terms and Conditions | DeeToolMan", description: "Terms governing use of the DeeToolMan Care website.", url: "/terms/" },
+};
 
 const intro = [
   "Please read these Terms of Use carefully before using the DeeToolMan Care website operated by DeeToolMan.",
