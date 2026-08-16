@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { MotionImage, PageShell, RetailMarquee, ScrubbedCopy, TestimonialCarousel } from "@/components/site";
 
 export const metadata: Metadata = {
-  title: "Home",
   description: "Discover DeeToolMan patented home-improvement tools, including the Adjustable Bulb Changer and One-Sided Door Draft Stopper.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "DeeToolMan | Smart tools for everyday home fixes",
     description: "Discover patented home-improvement tools designed to make awkward jobs safer, faster, and easier.",
     url: "/",
-    images: [{ url: "/media/2019/06/0017.3-1024x684.jpg", width: 1024, height: 684, alt: "DeeToolMan one-sided door draft stopper" }],
+    images: [{ url: "/media/2019/06/door-draft-stopper-installed-wood-floor.jpg", width: 1024, height: 684, alt: "DeeToolMan one-sided door draft stopper" }],
   },
 };
 
@@ -30,7 +30,7 @@ export default function Home() {
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", "@id": "https://deetoolmancare.com/#organization", name: "DeeToolMan", url: "https://deetoolmancare.com/", logo: "https://deetoolmancare.com/media/2019/06/k99.png" },
+      { "@type": "Organization", "@id": "https://deetoolmancare.com/#organization", name: "DeeToolMan", url: "https://deetoolmancare.com/", logo: "https://deetoolmancare.com/media/2019/06/deetoolman-logo.png" },
       { "@type": "WebSite", "@id": "https://deetoolmancare.com/#website", url: "https://deetoolmancare.com/", name: "DeeToolMan", publisher: { "@id": "https://deetoolmancare.com/#organization" } },
     ],
   };
@@ -49,10 +49,10 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-product hero-product-main">
-          <img src="/media/2019/06/0017.3-1024x684.jpg" alt="DeeToolMan one-sided door draft stopper" width="1024" height="684" fetchPriority="high" />
+          <Image src="/media/2019/06/door-draft-stopper-installed-wood-floor.jpg" alt="DeeToolMan one-sided door draft stopper" width={1024} height={684} priority />
         </div>
         <div className="hero-product hero-product-secondary">
-          <img src="/media/2019/05/12-cut.jpg" alt="DeeToolMan adjustable bulb changer" width="408" height="545" />
+          <Image src="/media/2019/05/adjustable-bulb-changer-product-photo.jpg" alt="DeeToolMan adjustable bulb changer" width={408} height={545} loading="lazy" />
         </div>
         <p className="hero-side-note">Two focused tools. Dozens of frustrating jobs solved.</p>
       </section>
@@ -73,19 +73,19 @@ export default function Home() {
         </div>
 
         <a className="product-card bulb-card" href="/adjustable-bulb-changer/">
-          <div className="card-image"><img src="/media/2019/05/03-570x570.jpg" alt="Adjustable Bulb Changer" width="570" height="570" loading="lazy" /></div>
+          <div className="card-image"><Image src="/media/2019/05/adjustable-bulb-changer-thumbnail.jpg" alt="Adjustable Bulb Changer" width={570} height={570} loading="lazy" /></div>
           <div className="card-copy"><span>Reach. Grip. Replace.</span><h3>Adjustable Bulb Changer</h3><b aria-hidden="true">↗</b></div>
         </a>
 
         <a className="product-card door-card" href="/door-draft-stopper/">
-          <div className="card-image"><img src="/media/2019/06/dfsf.jpg" alt="One-Sided Door Draft Stopper" width="550" height="550" loading="lazy" /></div>
+          <div className="card-image"><Image src="/media/2019/06/door-draft-stopper-product-thumbnail.jpg" alt="One-Sided Door Draft Stopper" width={550} height={550} loading="lazy" /></div>
           <div className="card-copy"><span>Seal gaps in seconds.</span><h3>Door Draft Stopper</h3><b aria-hidden="true">↗</b></div>
         </a>
       </section>
 
       <section className="chapter proof-section">
         <div className="section-heading-row"><p className="eyebrow">What customers noticed</p><h2>Simple tools.<br />Immediate relief.</h2></div>
-        <div className="proof-media"><MotionImage src="/media/2019/05/stencil.default-3.jpg" alt="A bright, comfortable modern home" width={1200} height={800} /></div>
+        <div className="proof-media"><MotionImage src="/media/2019/05/bright-modern-home-interior.jpg" alt="A bright, comfortable modern home" width={1200} height={800} /></div>
         <TestimonialCarousel items={testimonials} />
       </section>
     </PageShell>

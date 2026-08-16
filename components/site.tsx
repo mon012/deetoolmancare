@@ -3,11 +3,16 @@
 import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 const productLinks = [
   { href: "/adjustable-bulb-changer/", label: "Adjustable Bulb Changer" },
@@ -17,19 +22,20 @@ const productLinks = [
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const isProductActive = productLinks.some((item) => pathname === item.href);
 
   return (
     <header className="site-header">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="nav-shell">
         <Link href="/" className="brand" aria-label="DeeToolMan home">
-          <img src="/media/2019/06/k99.png" alt="DeeToolMan" width="298" height="75" />
+          <Image src="/media/2019/06/deetoolman-logo.png" alt="DeeToolMan" width={298} height={75} priority />
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link className={pathname === "/" ? "is-active" : ""} href="/">Home</Link>
           <details className="product-menu">
-            <summary className={pathname.includes("changer") || pathname.includes("stopper") ? "is-active" : ""}>
+            <summary className={isProductActive ? "is-active" : ""}>
               Products <span aria-hidden="true">+</span>
             </summary>
             <div className="product-popover">
@@ -68,7 +74,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-grid">
-        <Link href="/" className="footer-brand"><img src="/media/2019/06/k99.png" alt="DeeToolMan" width="298" height="75" loading="lazy" /></Link>
+        <Link href="/" className="footer-brand"><Image src="/media/2019/06/deetoolman-logo.png" alt="DeeToolMan" width={298} height={75} loading="lazy" /></Link>
         <div>
           <p className="footer-heading">Products</p>
           <a href="/adjustable-bulb-changer/">Bulb Changer</a>
@@ -87,13 +93,13 @@ export function Footer() {
 }
 
 export function PageShell({ children }: { children: React.ReactNode }) {
-  return <><Header /><main id="main-content" className="page-shell overflow-x-hidden w-full max-w-full">{children}</main><Footer /></>;
+  return <><Header /><main id="main-content" className="page-shell">{children}</main><Footer /></>;
 }
 
 export function MotionImage({ src, alt, width, height, className = "" }: { src: string; alt: string; width: number; height: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
     const image = ref.current?.querySelector("img");
     if (!image) return;
     gsap.fromTo(image, { yPercent: -5, scale: 1.08 }, {
@@ -102,14 +108,14 @@ export function MotionImage({ src, alt, width, height, className = "" }: { src: 
       scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true },
     });
   }, { scope: ref });
-  return <div ref={ref} className={`motion-image ${className}`}><img src={src} alt={alt} width={width} height={height} loading="lazy" /></div>;
+  return <div ref={ref} className={`motion-image ${className}`}><Image src={src} alt={alt} width={width} height={height} loading="lazy" /></div>;
 }
 
 export function ScrubbedCopy({ children }: { children: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const words = children.split(" ");
   useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
     gsap.fromTo(ref.current?.querySelectorAll("span") ?? [], { opacity: 0.16 }, {
       opacity: 1,
       stagger: 0.04,
@@ -128,26 +134,29 @@ export function PinnedFeatureGallery({ eyebrow, title, items }: { eyebrow: strin
   const [active, setActive] = useState(0);
 
   useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.innerWidth < 960) return;
-    const pinTrigger = ScrollTrigger.create({
-      trigger: ref.current,
-      start: "top 12%",
-      end: "bottom bottom",
-      pin: heading.current,
-      pinSpacing: false,
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 960px) and (prefers-reduced-motion: no-preference)", () => {
+      const pinTrigger = ScrollTrigger.create({
+        trigger: ref.current,
+        start: "top 12%",
+        end: "bottom bottom",
+        pin: heading.current,
+        pinSpacing: false,
+      });
+      const panels = gsap.utils.toArray<HTMLElement>(".feature-panel", ref.current);
+      const panelTriggers = panels.map((panel, index) => ScrollTrigger.create({
+        trigger: panel,
+        start: "top center",
+        end: "bottom center",
+        onEnter: () => setActive(index),
+        onEnterBack: () => setActive(index),
+      }));
+      return () => {
+        pinTrigger.kill();
+        panelTriggers.forEach((trigger) => trigger.kill());
+      };
     });
-    const panels = gsap.utils.toArray<HTMLElement>(".feature-panel", ref.current);
-    const panelTriggers = panels.map((panel, index) => ScrollTrigger.create({
-      trigger: panel,
-      start: "top center",
-      end: "bottom center",
-      onEnter: () => setActive(index),
-      onEnterBack: () => setActive(index),
-    }));
-    return () => {
-      pinTrigger.kill();
-      panelTriggers.forEach((trigger) => trigger.kill());
-    };
+    return () => mm.revert();
   }, { scope: ref, dependencies: [items.length] });
 
   const focusPanel = (index: number) => {
@@ -179,7 +188,7 @@ export function PinnedFeatureGallery({ eyebrow, title, items }: { eyebrow: strin
       <div className="feature-stack">
         {items.map((item) => (
           <article className="feature-panel" role="tabpanel" key={item.title}>
-            <div className="feature-media"><img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" /></div>
+            <div className="feature-media"><Image src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" /></div>
             <div><h3>{item.title}</h3><p>{item.body}</p></div>
           </article>
         ))}

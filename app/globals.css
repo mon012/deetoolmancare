@@ -98,7 +98,7 @@ h1 em, h2 em { color: var(--orange-deep); font-weight: 500; }
 .card-copy b { font-size: 1.8rem; color: var(--orange); transition: transform .25s ease; }
 .product-card:hover b { transform: translate(4px,-4px); }
 
-.proof-section { display: grid; grid-template-columns: 5fr 7fr; gap: 1rem; align-items: start; }
+.proof-section { display: grid; grid-template-columns: 6fr 4fr; gap: 1rem; align-items: start; }
 .section-heading-row { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 7fr; gap: 1rem; align-items: end; margin-bottom: 4rem; }
 .section-heading-row h2 { grid-column: 2; }
 .proof-media { overflow: hidden; height: 31rem; border-radius: 2rem; }
@@ -203,7 +203,6 @@ h1 em, h2 em { color: var(--orange-deep); font-weight: 500; }
 .support-image { height: 37rem; overflow: hidden; border-radius: 2rem; }
 .support-image img { height: 100%; object-fit: cover; filter: grayscale(.8) contrast(1.18); transition: transform .8s ease; }
 .support-image:hover img { transform: scale(1.05); }
-.support-promise { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; }
 .deftform-shell { min-height: 46rem; padding: 1.5rem; border-radius: 2rem; background: var(--white); box-shadow: 0 30px 80px rgba(30,25,17,.08); }
 .form-heading { position: sticky; top: 8rem; }
 .form-heading > p:last-child { max-width: 24rem; line-height: 1.6; color: var(--ink-soft); }

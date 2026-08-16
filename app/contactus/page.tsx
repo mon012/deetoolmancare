@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import Image from "next/image";
 import { PageShell } from "@/components/site";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     title: "Support and Warranty | DeeToolMan",
     description: "Contact DeeToolMan customer support, activate your warranty, or ask for help with an order.",
     url: "/contactus/",
-    images: [{ url: "/media/2019/05/stencil.default-2.jpg", width: 1200, height: 800, alt: "Customer writing a support request at a desk" }],
+    images: [{ url: "/media/2019/05/customer-support-request-desk.jpg", width: 1200, height: 800, alt: "Customer writing a support request at a desk" }],
   },
 };
 
@@ -23,7 +24,7 @@ export default function Contact() {
           <h1>Tell us what<br />you need.</h1>
           <p>For customer support or to activate your warranty, send us a message. We aim to respond within 24 hours throughout the week and as quickly as possible during normal business hours.</p>
         </div>
-        <div className="support-image"><img src="/media/2019/05/stencil.default-2.jpg" alt="Customer writing a support request at a desk" width="1200" height="800" fetchPriority="high" /></div>
+        <div className="support-image"><Image src="/media/2019/05/customer-support-request-desk.jpg" alt="Customer writing a support request at a desk" width={1200} height={800} priority /></div>
       </section>
 
       <section className="chapter form-section">
