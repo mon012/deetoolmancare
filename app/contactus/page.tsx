@@ -28,7 +28,7 @@ export default function Contact() {
       </section>
 
       <section className="chapter form-section">
-        <div className="form-heading"><p className="eyebrow">Start a support request</p><h2>We are ready<br />to help.</h2><p>Include your order ID when available so the team can respond more quickly.</p></div>
+        <div className="form-heading"><p className="eyebrow">Start a support request</p><h2>Send us<br />the details.</h2><p>Include your order ID when available so the team can respond more quickly.</p></div>
         <div className="deftform-shell">
           <div className="deftform" data-form-id="a15cacdd-f857-4f78-8c08-a1141c5e3b81" data-form-width="100%" data-form-align="center" data-form-auto-height="1" />
           <Script src="https://cdn.deftform.com/embed.js" strategy="afterInteractive" />

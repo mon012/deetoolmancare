@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     title: "DeeToolMan | Smart tools for everyday home fixes",
-    description: "Discover patented home-improvement tools designed to make awkward jobs safer, faster, and easier.",
+    description: "Discover patented home-improvement tools designed to make awkward jobs safer and easier.",
     url: "/",
     images: [{ url: "/media/2019/06/door-draft-stopper-installed-wood-floor.jpg", width: 1024, height: 684, alt: "DeeToolMan one-sided door draft stopper" }],
   },
@@ -42,7 +42,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow">Designed in Thailand. Patented worldwide.</p>
           <h1 className="wide-heading">Everyday tools,<br />engineered <em>better.</em></h1>
-          <p className="hero-lede">DeeToolMan creates practical home-improvement products that make awkward jobs safer, faster, and easier.</p>
+          <p className="hero-lede">DeeToolMan creates practical home-improvement products that make awkward jobs safer and easier.</p>
           <div className="button-row">
             <a className="button button-dark" href="#products">Explore products</a>
             <a className="text-link" href="/contactus/">Activate warranty <span aria-hidden="true">↗</span></a>
@@ -54,14 +54,14 @@ export default function Home() {
         <div className="hero-product hero-product-secondary">
           <Image src="/media/2019/05/adjustable-bulb-changer-product-photo.jpg" alt="DeeToolMan adjustable bulb changer" width={408} height={545} loading="lazy" />
         </div>
-        <p className="hero-side-note">Two focused tools. Dozens of frustrating jobs solved.</p>
+        <p className="hero-side-note">Two focused tools. Frustrating jobs, solved.</p>
       </section>
 
       <RetailMarquee />
 
       <section className="chapter brand-statement">
         <p className="eyebrow">Made for real homes</p>
-        <ScrubbedCopy>deeToolMan™ is a home improvement brand from Thailand, recognized for functional and effective design with patents obtained in more than 39 countries.</ScrubbedCopy>
+        <ScrubbedCopy>deeToolMan™ is a home improvement brand from Thailand, built around functional, effective design with patents obtained in more than 39 countries.</ScrubbedCopy>
       </section>
 
       <section id="products" className="chapter product-bento">

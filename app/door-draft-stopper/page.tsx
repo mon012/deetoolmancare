@@ -69,7 +69,7 @@ export default function DoorDraftStopper() {
         <div className="product-hero-copy">
           <p className="eyebrow">A quieter, more comfortable room</p>
           <h1>Close the gap.<br /><em>Keep comfort in.</em></h1>
-          <p>A one-sided draft stopper that moves with your door while helping block cold air, noise, dust, light, odors, and insects.</p>
+          <p>A one-sided draft stopper that moves with your door while blocking cold air, noise, dust, light, odors, and insects.</p>
           <div className="button-row"><a className="button button-dark" href="#buy">Choose your color</a><a className="text-link" href="#how-it-works">How it works <span aria-hidden="true">↓</span></a></div>
         </div>
         <div className="door-hero-art"><Image src="/media/2019/06/door-draft-stopper-brown-with-box.jpg" alt="Brown DeeToolMan door draft stopper with product box" width={4000} height={3000} priority /></div>
@@ -78,18 +78,18 @@ export default function DoorDraftStopper() {
       <section id="how-it-works" className="chapter product-story split-story">
         <div><p className="eyebrow">One strip, several benefits</p><h2>Improve the room without rebuilding the door.</h2></div>
         <div>
-          <p>Safely keep cold drafts out, reduce electricity costs, safeguard your family from invading pests, and block odors, light, dust, or noise.</p>
+          <p>Safely keep cold drafts out, safeguard your family from invading pests, and block odors, light, dust, or noise.</p>
           <p>deeToolMan created a sturdy, refastenable, weatherproof door insulator that applies quickly and stays with the door as it moves.</p>
         </div>
       </section>
 
       <section className="chapter lifestyle-split">
         <MotionImage src="/media/2019/06/door-draft-stopper-installed-wood-floor.jpg" alt="Door draft stopper installed along a wooden floor" width={1024} height={684} />
-        <div><p className="eyebrow">Protection that follows the door</p><h2>Seal the edge.<br />Keep the flow.</h2><p>For harsh winters or added noise reduction, draft blockers may be used on both sides of the door.</p></div>
+        <div><p className="eyebrow">Protection that follows the door</p><h2>Seal the edge.<br />Keep it moving.</h2><p>For harsh winters or added noise reduction, draft blockers may be used on both sides of the door.</p></div>
       </section>
 
       <section className="chapter feature-chapter">
-        <PinnedFeatureGallery eyebrow="Comfort by design" title="Made to stay useful, not stay in the way." items={features} />
+        <PinnedFeatureGallery eyebrow="Comfort by design" title="Useful without getting in the way." items={features} />
       </section>
 
       <section id="buy" className="chapter purchase-section">
@@ -107,11 +107,11 @@ export default function DoorDraftStopper() {
           <div><p className="eyebrow">39-inch range</p><h3>Temporarily unavailable</h3><p>Brown (UPC 759740820491), Black (UPC 759740820378), and Light Beige (UPC 759740820545) will return when fulfillment is ready.</p></div>
           <a className="button button-light" href="https://amzn.to/45ciK6n" target="_blank" rel="sponsored noreferrer">Visit our Amazon brand page</a>
         </div>
-        <div className="purchase-guarantee"><strong>Your satisfaction is our priority.</strong><p>The door insulator is backed by a 100% money-back guarantee and prompt, friendly customer service for any issue.</p></div>
+        <div className="purchase-guarantee"><strong>Backed by a 100% money-back guarantee.</strong><p>Have an issue? Contact our customer service team and we will make it right.</p></div>
       </section>
 
       <section className="chapter video-feature">
-        <div><p className="eyebrow">See the difference</p><h2>Quiet comfort,<br />one door at a time.</h2></div>
+        <div><p className="eyebrow">See the difference</p><h2>Quiet comfort,<br />by design.</h2></div>
         <iframe loading="lazy" src="https://www.youtube.com/embed/C9X0A3kcF3U" title="Door Draft Stopper demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
       </section>
 

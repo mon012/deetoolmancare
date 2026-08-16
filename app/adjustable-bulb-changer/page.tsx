@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  { title: "Built for long-term use", body: "Durable, heat-resistant plastic and silicone support standard screw-in, compact, CFL, and mercury vapor bulbs from 2 to 4 inches.", image: "/media/2019/05/adjustable-bulb-changer-max-width-grip.jpg", alt: "Bulb changer gripping a standard light bulb", width: 768, height: 1024 },
+  { title: "Heat-resistant by design", body: "Durable, heat-resistant plastic and silicone support standard screw-in, compact, CFL, and mercury vapor bulbs from 2 to 4 inches.", image: "/media/2019/05/adjustable-bulb-changer-max-width-grip.jpg", alt: "Bulb changer gripping a standard light bulb", width: 768, height: 1024 },
   { title: "A firm, safer grip", body: "The soft silicone tip holds hot, heavy, or dusty bulbs securely without exposed metal parts.", image: "/media/2019/05/adjustable-bulb-changer-silicone-grip-detail.jpg", alt: "Silicone grip detail on the bulb changer", width: 768, height: 1024 },
   { title: "Fits a standard pole", body: "Attaches to any standard threaded pole or a 22 mm PVC pole or broomstick. Pole is not included.", image: "/media/2019/05/adjustable-bulb-changer-pole-attachment-options.jpg", alt: "Bulb changer's pole attachment fitting both a 22 mm PVC pole and a standard threaded pole", width: 768, height: 1024 },
   { title: "Lifetime support", body: "Our customer care team is ready to help. The product is backed by a 100% lifetime warranty.", image: "/media/2019/05/adjustable-bulb-changer-ribbed-globe-bulb-grip.jpg", alt: "DeeToolMan bulb changer ready for use", width: 768, height: 1024 },
@@ -78,12 +78,12 @@ export default function AdjustableBulbChanger() {
         <div><p className="eyebrow">Confident reach</p><h2>A precise grip where hands cannot go.</h2></div>
         <div>
           <p>Our patented deeToolMan™ light bulb changer fits various types of bulbs. It works best with 2–4 inch standard screw-in incandescent bulbs used in homes and mercury vapor lamps used in warehouses or factories.</p>
-          <p>There are no exposed metal parts, helping provide a secure grip around the bulb. Always switch off power to the fixture and allow the bulb to cool before use. The product has been extensively tested for reliability and durability.</p>
+          <p>There are no exposed metal parts, for a secure grip around the bulb. Always switch off power to the fixture and allow the bulb to cool before use.</p>
         </div>
       </section>
 
       <section className="chapter feature-chapter">
-        <PinnedFeatureGallery eyebrow="Designed around the job" title="Four details that change the experience." items={features} />
+        <PinnedFeatureGallery eyebrow="Designed around the job" title="Four details that solve a real problem." items={features} />
       </section>
 
       <section id="details" className="chapter details-grid">

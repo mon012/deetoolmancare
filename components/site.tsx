@@ -67,7 +67,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-cta">
         <p>Built for the jobs hands cannot reach.</p>
-        <h2>Make the everyday fix feel effortless.</h2>
+        <h2>Make the everyday fix easy.</h2>
         <div className="button-row">
           <a className="button button-light" href="/door-draft-stopper/#buy">Shop DeeToolMan</a>
           <a className="text-link light" href="/contactus/">Get product support <span aria-hidden="true">↗</span></a>
